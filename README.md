@@ -67,6 +67,16 @@ python app.py
 
 Open <http://127.0.0.1:5000>. Press `Ctrl+C` in the terminal to stop the server.
 
+## Deploying to Render (live demo)
+
+This project includes a Render blueprint (`render.yaml`) with a free web service in the Singapore region. Alternatively, create a web service manually from this repository with:
+
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+- **Environment variable:** `DATABASE_PATH=/tmp/database.db`
+
+On the free plan the service sleeps after inactivity and wakes on the next visit (this can take ~50 seconds). The SQLite file is stored in `/tmp`, so saved availability lasts for the life of the service instance and resets to the 8 sample members after a redeploy or restart.
+
 ## API documentation
 
 ### `GET /members`
