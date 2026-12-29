@@ -2,6 +2,12 @@
 
 A responsive dashboard for seeing and changing who on a team is available. The frontend talks to a Flask REST API, and every change is saved in SQLite.
 
+## Live demo
+
+<https://shraddha676.github.io/team-availability-tracker/>
+
+GitHub Pages cannot run Python, so this demo uses the same frontend but saves changes in your browser. Run the project locally to use the Flask API and SQLite database.
+
 ## Features
 
 - Eight sample team members, each with an avatar, role, status badge and toggle
